@@ -76,7 +76,7 @@ ${topo('',' class="chrome"','#')}
 <div id="stage">
   <div id="world">
     <div id="orb"></div>
-    <h1 id="headline"><span class="inner">${'Um olhar em cada quadro'.split(' ').map((w,i)=>`${i===3?'<br>':''}<span style="--i:${i}">${w}</span>`).join(' ')}</span></h1>
+    <h1 id="headline"><img class="inner" src="assets/assinatura.webp" width="900" height="422" alt="${e(site.artista)}" draggable="false"></h1>
   </div>
 </div>
 <div class="vig"></div>

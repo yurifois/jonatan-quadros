@@ -13,15 +13,12 @@ const cards=Q.map((q,i)=>{
   const f=document.createElement('figure'),im=new Image();im.alt=q.alt;im.draggable=false;f.append(im);el.append(f);orb.append(el);
   return{el,im,x,y,z,lat:Math.asin(y)*180/Math.PI,lon:Math.atan2(x,z)*180/Math.PI,o:-1,d:-1};
 });
-let alturaTopo=0;
 function layout(force){ // refaz medidas quando a janela muda
   const w=innerWidth,h=innerHeight;
   if(!force&&Math.abs(w-W)<20&&Math.abs(h-H)<20)return;
   W=w;H=h;
   const p=W<=380,m=W<=640,hr=p?.38:m?.42:.46,wr=p?.48:m?.52:.58,piso=p?108:m?120:155;
-  const as=$('.wordmark').getBoundingClientRect(),topo=B.classList.contains('gridview')?alturaTopo:(alturaTopo=as.bottom*(m?.5:.86)); // espaco da assinatura
-  world.style.top=topo+(H-topo)/2+'px';
-  R=Math.max(piso,Math.min(480,(H-topo)*hr,W*wr));
+  R=Math.max(piso,Math.min(480,H*hr,W*wr));root.style.setProperty('--assina',Math.round(R*(m?1.34:1.4))+'px');
   const cw=Math.round(Math.max(72,R*(p?.44:m?.46:.47))*1.1);
   persp=p?620:m?760:W<=900?920:1150;root.style.setProperty('--persp',persp+'px');
   cards.forEach((c,i)=>{ // mesma area para todos, sem cortar a pintura
