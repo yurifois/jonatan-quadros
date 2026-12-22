@@ -1,6 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s),B=document.body,root=document.documentElement,Q=window.QUADROS,N=Q.length;
-const stage=$('#stage'),world=$('#world'),orb=$('#orb'),head=$('#headline'),direto=root.classList.contains('direto');
+const stage=$('#stage'),world=$('#world'),orb=$('#orb'),head=$('#headline'),assina=$('#assinatura'),direto=root.classList.contains('direto');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const tilt=-4;let spin=0,mexeu=false;
 let W=innerWidth,H=innerHeight,R=300,persp=1150,revelado=false;
@@ -52,6 +52,7 @@ function quadroDeCamera(){
   // cada quadro e projetado sozinho e empilhado pela profundidade: passa inteiro na frente
   // ou inteiro atras da frase, que fica no centro do globo, e nunca corta uma letra
   const giro=`perspective(${persp}px) translateZ(${camZ}px) rotateX(${sx}deg) rotateY(${sy}deg) `;
+  assina.style.transform=`translate3d(${Math.sin(sy*Math.PI/180)*-16}px,${Math.sin(sx*Math.PI/180)*16}px,0)`; // anda pouco: parece longe
   head.style.transform=`scale(${persp/(persp-camZ)})`;
   head.style.opacity=Math.max(0,1-p*.55);
   if(revelado)B.classList.toggle('deep',p>.35);

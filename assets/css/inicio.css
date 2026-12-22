@@ -105,3 +105,9 @@ body.gridview.menu #fecharGrid,body.gridview.lit #fecharGrid{display:none}
 body.gridview .menu-btn{margin-right:66px}
 body.gridview header::before{background:linear-gradient(rgba(0,0,0,.92) 45%,transparent)}
 @media (max-width:640px){body.gridview .menu-btn{margin-right:58px;padding-top:14px}body.gridview .menu-label{display:none}body.gridview .wordmark{font-size:clamp(16px,4.9vw,19px);padding-top:14px}}
+/* assinatura do artista (copiada do Quadro 14), em vidro, atras do globo */
+#assinatura{position:fixed;left:50%;top:50%;z-index:2;width:min(95vw,168vh);max-width:none;height:auto;pointer-events:none;translate:-50% -50%;opacity:.95;transition:opacity .6s ease;will-change:transform;-webkit-mask-image:radial-gradient(ellipse 34% 46% at 5% 100%,rgba(0,0,0,.12) 55%,#000);mask-image:radial-gradient(ellipse 34% 46% at 5% 100%,rgba(0,0,0,.12) 55%,#000)}
+body.gridview #assinatura{opacity:.12}
+body.lit #assinatura{opacity:0}
+@media (max-width:640px){#assinatura{width:98vw;-webkit-mask-image:none;mask-image:none}}
+html{scrollbar-gutter:auto}

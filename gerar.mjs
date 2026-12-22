@@ -71,6 +71,7 @@ fs.writeFileSync('index.html',`${cabeca('',`${site.artista} | Quadros à venda`,
 </div>
 ${topo('',' class="chrome"','#')}
 <canvas id="fundo" width="48" height="30" aria-hidden="true"></canvas>
+<picture aria-hidden="true"><source media="(max-width:640px)" srcset="assets/assinatura-cel.webp"><img id="assinatura" src="assets/assinatura.webp" width="2400" height="1393" alt=""></picture>
 <main>
 <div id="stage">
   <div id="world">
