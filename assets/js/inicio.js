@@ -28,7 +28,7 @@ function layout(force){ // refaz medidas quando a janela muda
   });
   if(!mexeu)giroInicial();
 }
-let camZ=0,dragX=0,dragY=0,velX=0,velY=0,arrastando=false,foco=-1;
+const LIM=72;let camZ=0,dragX=0,dragY=0,velX=0,velY=0,arrastando=false,foco=-1;
 
 /* fundo: as cores do quadro que esta na frente (ou sob o mouse) tomam a tela aos poucos */
 const fx=$('#fundo').getContext('2d');let sobre=-1,tinta=null,resta=0,tempo=0;
@@ -46,7 +46,9 @@ stage.addEventListener('pointerleave',()=>sobre=-1);
 function quadroDeCamera(){
   const lit=B.classList.contains('lit');
   if(!arrastando&&!lit){dragX+=velX;dragY+=velY;velX*=.94;velY*=.94;if(Math.abs(velX)<.002)velX=0;if(Math.abs(velY)<.002)velY=0}
-  dragY=clamp(dragY,-32-tilt,32-tilt);
+  // inclina ate LIM graus; depois disso cede como elastico e volta sozinho, sem parada seca
+  const passou=tilt+dragY-clamp(tilt+dragY,-LIM,LIM);
+  if(passou&&!arrastando&&!lit){velY*=.6;dragY-=passou*.14}
   const p=clamp(scrollY/(H*.16),0,1);camZ+=(p*Math.min(64,R*.12)-camZ)*.075;
   const sx=tilt+dragY,sy=spin+dragX;
   // cada quadro e projetado sozinho e empilhado pela profundidade: passa inteiro na frente
@@ -90,21 +92,23 @@ addEventListener('scroll',()=>{const m=innerHeight*.16;if(scrollY>m+1)scrollTo(0
 /* ---------- arrastar ---------- */
 let g=null;const folga=matchMedia('(pointer:coarse)').matches?14:6;
 stage.addEventListener('pointerdown',e=>{
-  if(B.classList.contains('lit')||e.button>0||g)return;
+  if(B.classList.contains('lit')||e.button>0||(g&&!e.isPrimary))return; // um toque novo sempre assume, mesmo se o fim do anterior se perdeu
   g={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,card:e.target.closest('.card'),toque:e.pointerType==='touch',on:e.pointerType!=='touch',mov:0};
   velX=velY=0;mexeu=true;if(g.on){arrastando=true;stage.classList.add('drag');stage.setPointerCapture(e.pointerId)}
 });
 stage.addEventListener('pointermove',e=>{
   if(!g||e.pointerId!==g.id)return;
   const tx=e.clientX-g.x,ty=e.clientY-g.y;g.mov=Math.max(g.mov,Math.hypot(tx,ty));
-  if(!g.on){if(Math.hypot(tx,ty)<10)return;if(Math.abs(ty)>Math.abs(tx)*1.15){g=null;return}g.on=arrastando=true;g.lx=e.clientX;g.ly=e.clientY;stage.setPointerCapture(e.pointerId)}
-  velX=(e.clientX-g.lx)*.13;velY=-(e.clientY-g.ly)*.13;dragX+=velX;dragY+=velY;g.lx=e.clientX;g.ly=e.clientY;
+  if(!g.on){if(Math.hypot(tx,ty)<8)return;g.on=arrastando=true;g.lx=e.clientX;g.ly=e.clientY;stage.setPointerCapture(e.pointerId)}
+  velX=(e.clientX-g.lx)*.13;velY=-(e.clientY-g.ly)*.13;
+  const s=tilt+dragY,fora=Math.abs(s)-LIM;if(fora>0&&s*velY>0)velY*=Math.max(.12,1-fora/16);
+  dragX+=velX;dragY+=velY;g.lx=e.clientX;g.ly=e.clientY;
 });
 const solta=(e,cancelou)=>{
   if(!g||e.pointerId!==g.id)return;const {card,mov}=g;g=null;arrastando=false;stage.classList.remove('drag');
   if(!cancelou&&mov<=folga){velX=velY=0;if(card){const i=+card.dataset.idx;foco=i;abrir(card.firstChild,cards[i].im,Q[i])}}
 };
-stage.addEventListener('pointerup',e=>solta(e));stage.addEventListener('pointercancel',e=>solta(e,true));
+stage.addEventListener('pointerup',e=>solta(e));stage.addEventListener('pointercancel',e=>solta(e,true));stage.addEventListener('lostpointercapture',e=>{if(e.target===stage)solta(e,true)});
 addEventListener('keydown',e=>{if(!revelado||B.className.match(/lit|gridview|menu/))return;if(/^Arrow(Left|Right)$/.test(e.key))mexeu=true;if(e.key==='ArrowLeft')velX=-1.6;if(e.key==='ArrowRight')velX=1.6});
 
 /* ---------- abrir: o quadro vem para a frente e a pagina dele carrega ---------- */
