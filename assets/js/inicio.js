@@ -1,6 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s),B=document.body,root=document.documentElement,Q=window.QUADROS,N=Q.length;
-const stage=$('#stage'),world=$('#world'),orb=$('#orb'),head=$('#headline'),assina=$('#assinatura'),direto=root.classList.contains('direto');
+const stage=$('#stage'),world=$('#world'),orb=$('#orb'),head=$('#headline'),direto=root.classList.contains('direto');
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const tilt=-4;let spin=0,mexeu=false;
 let W=innerWidth,H=innerHeight,R=300,persp=1150,revelado=false;
@@ -13,12 +13,15 @@ const cards=Q.map((q,i)=>{
   const f=document.createElement('figure'),im=new Image();im.alt=q.alt;im.draggable=false;f.append(im);el.append(f);orb.append(el);
   return{el,im,x,y,z,lat:Math.asin(y)*180/Math.PI,lon:Math.atan2(x,z)*180/Math.PI,o:-1,d:-1};
 });
+let alturaTopo=0;
 function layout(force){ // refaz medidas quando a janela muda
   const w=innerWidth,h=innerHeight;
   if(!force&&Math.abs(w-W)<20&&Math.abs(h-H)<20)return;
   W=w;H=h;
   const p=W<=380,m=W<=640,hr=p?.38:m?.42:.46,wr=p?.48:m?.52:.58,piso=p?108:m?120:155;
-  R=Math.max(piso,Math.min(480,H*hr,W*wr));
+  const as=$('.wordmark').getBoundingClientRect(),topo=B.classList.contains('gridview')?alturaTopo:(alturaTopo=as.bottom*(m?.5:.86)); // espaco da assinatura
+  world.style.top=topo+(H-topo)/2+'px';
+  R=Math.max(piso,Math.min(480,(H-topo)*hr,W*wr));
   const cw=Math.round(Math.max(72,R*(p?.44:m?.46:.47))*1.1);
   persp=p?620:m?760:W<=900?920:1150;root.style.setProperty('--persp',persp+'px');
   cards.forEach((c,i)=>{ // mesma area para todos, sem cortar a pintura
@@ -52,7 +55,6 @@ function quadroDeCamera(){
   // cada quadro e projetado sozinho e empilhado pela profundidade: passa inteiro na frente
   // ou inteiro atras da frase, que fica no centro do globo, e nunca corta uma letra
   const giro=`perspective(${persp}px) translateZ(${camZ}px) rotateX(${sx}deg) rotateY(${sy}deg) `;
-  assina.style.transform=`translate3d(${Math.sin(sy*Math.PI/180)*-16}px,${Math.sin(sx*Math.PI/180)*16}px,0)`; // anda pouco: parece longe
   head.style.transform=`scale(${persp/(persp-camZ)})`;
   head.style.opacity=Math.max(0,1-p*.55);
   if(revelado)B.classList.toggle('deep',p>.35);
@@ -154,6 +156,7 @@ if(direto){
     const l=JSON.parse(sessionStorage.getItem('lugar'));sessionStorage.removeItem('lugar');
     if(l&&location.hash){[dragX,dragY,spin]=l;mexeu=true;requestAnimationFrame(()=>$('#grid').scrollTop=l[3])}
   }catch(_){}
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search); // recarregar toca a entrada de novo
   requestAnimationFrame(()=>B.classList.add('revealed'));
 }else{
   root.style.overflow='hidden';scrollTo(0,0);
@@ -169,7 +172,7 @@ if(direto){
   const toca=()=>{if(film.currentTime>.05)film.currentTime=0;film.playbackRate=2;return film.play().catch(()=>{})};
   Promise.all([Promise.race([tudo,espera(9000)]),espera(1150)]).then(()=>{
     bar.style.transform='scaleX(1)';splash.classList.add('out');setTimeout(()=>splash.remove(),950);comecou=true;
-    sessionStorage.setItem('visto','1');setTimeout(revelar,14000);
+    setTimeout(revelar,14000);
     if(semVideo)return setTimeout(revelar,1300);
     toca();['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,()=>{if(film.paused&&!revelando)toca()},{once:true}));
     setTimeout(()=>{if(film.paused)revelar()},2600);

@@ -43,4 +43,4 @@ h1{margin-bottom:10px;text-wrap:balance}
 #pedido .op input:focus-visible+span{outline:1px solid var(--ink);outline-offset:3px}
 #pedido textarea{width:100%;min-height:104px;resize:vertical;padding:13px 15px;border:1px solid rgba(244,242,239,.4);border-radius:6px;background:rgba(0,0,0,.4);color:var(--ink);font:400 16px/1.5 var(--sans);margin-bottom:22px}
 #pedido textarea::placeholder{color:rgba(244,242,239,.66)}
-@media (max-width:640px){.menu-btn{margin-right:58px}.menu-label{display:none}.menu-btn{padding-top:14px}.wordmark{font-size:clamp(16px,4.9vw,19px);padding-top:14px}}
+@media (max-width:640px){.menu-btn{margin-right:58px}.menu-label{display:none}.menu-btn{padding-top:14px}}

@@ -41,7 +41,7 @@ const cabeca=(r,titulo,desc,end,img,w,h,alt,css)=>`<!DOCTYPE html>
 <link rel="stylesheet" href="${r}assets/css/base.css?${v}">
 <link rel="stylesheet" href="${r}assets/css/${css}.css?${v}">`;
 const topo=(r,cls,home)=>`<header${cls}>
-  <a class="wordmark" href="${home}"${r?'':' data-inicio'}>${e(site.artista)}</a>
+  <a class="wordmark" href="${home}"${r?'':' data-inicio'}><img src="${r}assets/assinatura.webp" width="900" height="422" alt="${e(site.artista)}"></a>
   <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span class="menu-label">Menu</span><span class="bars"><i></i><i></i></span></button>
 </header>
 <div id="menu">
@@ -60,7 +60,8 @@ const ar=q=>+(q.largura/q.altura).toFixed(4),alt=q=>`${nome(q)}: ${q.descricao}`
 /* pagina inicial */
 const esfera=quadros.filter(q=>q.naEsfera),p1=quadros[0];
 fs.writeFileSync('index.html',`${cabeca('',`${site.artista} | Quadros à venda`,`Conheça os ${quadros.length} quadros de ${site.artista}, à venda direto com o artista pelo WhatsApp.`,base+'/',`${base}/assets/quadros/previa/${p1.numero}.jpg`,p1.previaLargura,p1.previaAltura,alt(p1),'inicio')}
-<script>try{if(location.hash==='#quadros'||location.hash==='#globo'||sessionStorage.getItem('visto'))document.documentElement.classList.add('direto')}catch(_){}</script>
+<script>/* a entrada pelo olho toca sempre que o site e aberto ou recarregado; so e pulada ao voltar de outra pagina do site */
+try{const t=performance.getEntriesByType('navigation')[0]?.type;if(t!=='reload'&&(/^#(quadros|globo)$/.test(location.hash)||t==='back_forward'||document.referrer.startsWith(location.origin+'/')))document.documentElement.classList.add('direto')}catch(_){}</script>
 </head>
 <body class="locked">
 <div id="splash"><div class="mark">${e(site.artista)}</div><div class="bar"><s id="bar"></s></div><div class="tag">Quadros à venda</div></div>
@@ -71,7 +72,6 @@ fs.writeFileSync('index.html',`${cabeca('',`${site.artista} | Quadros à venda`,
 </div>
 ${topo('',' class="chrome"','#')}
 <canvas id="fundo" width="48" height="30" aria-hidden="true"></canvas>
-<picture aria-hidden="true"><source media="(max-width:640px)" srcset="assets/assinatura-cel.webp"><img id="assinatura" src="assets/assinatura.webp" width="2400" height="1393" alt=""></picture>
 <main>
 <div id="stage">
   <div id="world">

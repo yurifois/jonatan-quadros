@@ -8,7 +8,7 @@ body.locked{overflow:hidden;height:100vh;height:100dvh}
 @media (pointer:coarse){#stage{touch-action:pan-y}}
 #world{position:absolute;top:50%;left:50%;width:0;height:0}
 #orb{position:absolute;top:0;left:0;width:0;height:0}
-#headline{z-index:1000;position:absolute;top:0;left:0;width:var(--hw);height:3.4em;margin-left:calc(var(--hw)/-2);margin-top:-1.7em;transform-origin:50% 50%;text-align:center;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.7vw,70px);line-height:1.1;letter-spacing:-.005em;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.55),0 2px 16px rgba(0,0,0,.8),0 0 44px rgba(0,0,0,.8);pointer-events:none;user-select:none;-webkit-user-select:none}
+#headline{z-index:1000;position:absolute;top:0;left:0;width:var(--hw);height:3.4em;margin-left:calc(var(--hw)/-2);margin-top:-1.7em;transform-origin:50% 50%;text-align:center;font-family:var(--serif);font-weight:400;font-size:clamp(34px,min(4.7vw,7.2vh),66px);line-height:1.1;letter-spacing:-.005em;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.55),0 2px 16px rgba(0,0,0,.8),0 0 44px rgba(0,0,0,.8);pointer-events:none;user-select:none;-webkit-user-select:none}
 #headline .inner{position:absolute;top:50%;left:50%;width:max-content;transform:translate(-50%,-50%)}
 #headline .inner span{display:inline-block;opacity:0;transform:translateY(.42em);filter:blur(7px)}
 body.revealed #headline .inner span{opacity:1;transform:none;filter:blur(0);transition:opacity 1.05s ease,transform 1.15s var(--ease),filter 1.05s ease;transition-delay:calc(.9s + var(--i)*.085s)}
@@ -103,10 +103,10 @@ body.gridview #fecharGrid{display:grid}
 body.gridview.menu #fecharGrid,body.gridview.lit #fecharGrid{display:none}
 body.gridview .menu-btn{margin-right:66px}
 body.gridview header::before{background:linear-gradient(rgba(0,0,0,.92) 45%,transparent)}
-@media (max-width:640px){body.gridview .menu-btn{margin-right:58px;padding-top:14px}body.gridview .menu-label{display:none}body.gridview .wordmark{font-size:clamp(16px,4.9vw,19px);padding-top:14px}}
-/* assinatura do artista (copiada do Quadro 14), em vidro, atras do globo */
-#assinatura{position:fixed;left:50%;top:50%;z-index:2;width:min(95vw,168vh);max-width:none;height:auto;pointer-events:none;translate:-50% -50%;opacity:.95;transition:opacity .6s ease;will-change:transform;-webkit-mask-image:radial-gradient(ellipse 34% 46% at 5% 100%,rgba(0,0,0,.12) 55%,#000);mask-image:radial-gradient(ellipse 34% 46% at 5% 100%,rgba(0,0,0,.12) 55%,#000)}
-body.gridview #assinatura{opacity:.12}
-body.lit #assinatura{opacity:0}
-@media (max-width:640px){#assinatura{width:98vw;-webkit-mask-image:none;mask-image:none}}
+@media (max-width:640px){body.gridview .menu-btn{margin-right:58px;padding-top:14px}body.gridview .menu-label{display:none}}
 html{scrollbar-gutter:auto;overflow:hidden} /* a inicial e uma cena fixa: sem barra de rolagem */
+/* na inicial a assinatura fica grande e no centro, acima do globo */
+body:not(.gridview) .wordmark{position:absolute;left:50%;top:calc(var(--pad)*.45 + var(--safe-top));transform:translateX(-50%)}
+body:not(.gridview) .wordmark img{height:clamp(76px,18.5vh,170px)}
+body:not(.gridview) header{justify-content:flex-end}
+@media (max-width:640px){body:not(.gridview) .wordmark img{height:100px}body:not(.gridview) .colophon{top:calc(128px + var(--safe-top))!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)}}
