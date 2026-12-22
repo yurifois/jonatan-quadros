@@ -93,7 +93,6 @@ body.lit #lit{opacity:1;visibility:visible;pointer-events:auto}
 @media (max-width:380px){:root{--hw:min(66vw,240px)}.who{gap:10px}}
 @media (max-height:520px) and (orientation:landscape){.bio,.cue{display:none}#headline{font-size:clamp(24px,8.5vh,44px)}}
 h1,figcaption{font-variant-numeric:lining-nums}
-html:has(body.gridview),html:has(body.lit){overflow:hidden}
 .bio p a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
 #headline .inner br{display:block}
 #fundo{position:fixed;left:-12vw;top:-12vh;width:124vw;height:124vh;z-index:1;pointer-events:none;opacity:.55;filter:blur(38px) saturate(1.9);animation:deriva 26s ease-in-out infinite alternate;transition:opacity .6s ease}
@@ -110,4 +109,4 @@ body.gridview header::before{background:linear-gradient(rgba(0,0,0,.92) 45%,tran
 body.gridview #assinatura{opacity:.12}
 body.lit #assinatura{opacity:0}
 @media (max-width:640px){#assinatura{width:98vw;-webkit-mask-image:none;mask-image:none}}
-html{scrollbar-gutter:auto}
+html{scrollbar-gutter:auto;overflow:hidden} /* a inicial e uma cena fixa: sem barra de rolagem */
